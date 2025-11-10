@@ -3,7 +3,7 @@ class Book:
         self.title: str = title
         self.author: str = author
         self.isbn: int = isbn
-        self.available: bool = True
+        self.is_available: bool = True
 
     def __str__(self):
         print(f'Book: title {self.title}, author{self.author}')
