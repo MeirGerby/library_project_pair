@@ -1,5 +1,7 @@
 from core.book import Book
 from core.user import User
+
+
 class Library:
     def __init__(self):
         self.books: list[Book] = []
@@ -14,14 +16,14 @@ class Library:
 
     @staticmethod
     def borrow_book(user: User, book: Book) -> None:
-        if book.is_avaklable and user.user_id:
+        if book.is_available and user.user_id:
             user.borrowed_books.append(book.isbn)
             book.is_available = False
         return None
 
     @staticmethod
     def return_book(user: User, book: Book) -> None:
-        if book.is_avaklable and user.user_id:
+        if not book.is_available and not user.user_id:
             user.borrowed_books.remove(book.isbn)
             book.is_available = True
         return None
@@ -30,6 +32,7 @@ class Library:
         for book in self.books:
             if book.is_available:
                 print(book)
+
         return  None
 
     def search_book(self, title, author) -> None:
