@@ -1,16 +1,20 @@
-# This is a sample Python script.
-
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
-
-
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+from core.library import Library
+from core.book import Book
+from core.user import User
 
 
-# Press the green button in the gutter to run the script.
+
 if __name__ == '__main__':
-    print_hi('PyCharm')
+    library = Library()
+    user = User('Meir', 211840)
+    book = Book('harry poter', 'J.K Roling', 1234)
+    library.add_book(book)
+    library.add_user(user)
+    library.borrow_book(user, book)
+    library.return_book(user, book)
+    library.list_available_books()
+    library.search_book('harry poter', 'J.K Roling')
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+
+
+
