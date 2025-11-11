@@ -19,25 +19,25 @@ class Library:
     def borrow_book(user: User, book: Book) -> None:
         if book.is_avaklable and user.user_id:
             user.borrowed_books.append(book.isbn)
-            book.is_available = False
+            book.set_available()
         return None
 
     @staticmethod
     def return_book(user: User, book: Book) -> None:
         if book.is_avaklable and user.user_id:
             user.borrowed_books.remove(book.isbn)
-            book.is_available = True
+            book.set_available()
         return None
 
     def list_available_books(self) -> None:
         for book in self.books:
             if book.is_available:
                 print(book)
-        return  None
+        return None
 
-    def search_book(self, title, author) -> None:
+    def search_book(self, title_or_author) -> None:
         for book in self.books:
-            if book.title == title or book.author == author:
+            if book.title == title_or_author or book.author == title_or_author:
                 print(book)
 
         return None
